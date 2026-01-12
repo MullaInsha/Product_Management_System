@@ -1,0 +1,14 @@
+package com.ty.repository;
+
+import com.ty.entity.Cart;
+import com.ty.entity.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+import java.util.List;
+
+@Repository
+public interface CartRepository extends JpaRepository<Cart, Long> {
+	  List<Cart> findByUser(User user);
+	    List<Cart> findByUserId(Long userId);
+	    Cart findByUserIdAndProductId(Long userId, Long productId);
+}
